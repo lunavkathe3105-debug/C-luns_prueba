@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cuentos con Patitas: plataforma de adopción, donaciones y bienestar animal en Bogotá.">
+<title>Cuentos con Patitas</title>
+<link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header>
+  <h1 class="marca">
+    <img class="logo-marca" src="../IMG/LOGOCUENTOSCONPATITAS.png" alt="Logo de Cuentos con Patitas">
+    <span>Cuentos con Patitas</span>
+  </h1>
+  <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+    <img class="icono-huella" src="../IMG/huella-menu.svg" alt="">
+  </button>
+  <nav id="menu-principal" aria-label="Principal">
+    <ul>
+      <li><a href="../index/index.html">Inicio</a></li>
+      <li><a href="#adopcion">Adopción</a></li>
+      <li><a href="#donaciones">Donaciones</a></li>
+      <li><a href="#bienestar">Bienestar animal</a></li>
+      <li><a href="#eventos">Eventos</a></li>
+      <li><a href="../agendar/agendar.html">Agendar visita</a></li>
+      <li><a href="../login/login.html">Iniciar sesión</a></li>
+      <li><a href="../registrar/registrar.html">Registrarse</a></li>
+      <li><a href="#registro">Registro</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="contenido">
+  <section class="portada" aria-labelledby="t-portada">
+    <div class="portada-imagen" role="img" aria-label="Un perro y un gato juntos sobre un fondo rosa"></div>
+    <div class="portada-texto">
+      <p class="portada-etiqueta">Cuentos con Patitas · Bogotá</p>
+      <h2 id="t-portada">Un hogar puede cambiarlo todo</h2>
+      <p>Conectamos a personas con fundaciones y animales que buscan una familia. Conoce a los adoptables, apoya a los refugios y agenda una visita para dar el siguiente paso hacia una adopción responsable.</p>
+      <a class="boton" href="#adopcion">Conocer adoptables</a>
+    </div>
+  </section>
+
+  <section class="hero" aria-labelledby="t-inicio">
+    <h2 id="t-inicio">Cada patita tiene un cuento por escribir</h2>
+    <p>Conectamos a las personas de Bogotá con fundaciones de animales para fomentar la adopción responsable.</p>
+    <a class="boton" href="#adopcion">Quiero adoptar</a>
+  </section>
+
+  <section id="adopcion" aria-labelledby="t-adop">
+    <h2 id="t-adop">Animales disponibles</h2>
+    <label for="filtro">Filtrar por especie</label>
+    <select id="filtro"><option value="">Todas</option><option>Perro</option><option>Gato</option></select>
+    <div id="lista-animales" class="tarjetas" aria-live="polite" style="margin-top:14px"></div>
+  </section>
+
+  <section id="donaciones" aria-labelledby="t-don">
+    <h2 id="t-don">Apoya a las fundaciones</h2>
+    <div class="tarjetas">
+      <article class="tarjeta"><h3>Huellitas de Bogotá</h3><p>Bancolombia 123-456789-01<br>Nequi 300 123 4567</p></article>
+      <article class="tarjeta"><h3>Patas Felices</h3><p>Daviplata 310 987 6543</p></article>
+      <article class="tarjeta"><h3>Refugio Cuatro Patas</h3><p>Davivienda 456-000123-88</p></article>
+    </div>
+  </section>
+
+  <section id="bienestar" aria-labelledby="t-bien">
+    <h2 id="t-bien">Enciclopedia de bienestar animal</h2>
+    <p>Disponible para usuarios registrados.</p>
+    <ul>
+      <li>Cuánto debe comer tu perro</li><li>Calendario de vacunación básico</li>
+      <li>Cómo adaptar a un gato a su nuevo hogar</li><li>Antes de adoptar: preguntas clave</li>
+    </ul>
+  </section>
+
+  <section id="eventos" aria-labelledby="t-ev">
+    <h2 id="t-ev">Próximos eventos</h2>
+    <div class="tarjetas">
+      <article class="tarjeta"><span class="etiqueta">Vacunación</span><h3>Jornada de vacunación gratuita</h3><p><time datetime="2026-12-12">12 dic 2026</time> · Parque El Virrey</p></article>
+      <article class="tarjeta"><span class="etiqueta">Adopción</span><h3>Feria de adopción navideña</h3><p><time datetime="2026-12-19">19 dic 2026</time> · Plaza de Suba</p></article>
+      <article class="tarjeta"><span class="etiqueta">Bienestar</span><h3>Taller de tenencia responsable</h3><p><time datetime="2027-01-16">16 ene 2027</time> · Biblioteca El Tintal</p></article>
+    </div>
+  </section>
+
+  <section id="registro" aria-labelledby="t-reg">
+    <h2 id="t-reg">Regístrate</h2>
+    <form id="form-registro" novalidate>
+      <div><label for="cedula">Cédula</label><input id="cedula" name="cedula" inputmode="numeric" required aria-describedby="e-cedula"><p class="error" id="e-cedula"></p></div>
+      <div><label for="nombres">Nombres</label><input id="nombres" name="nombres" required aria-describedby="e-nombres"><p class="error" id="e-nombres"></p></div>
+      <div><label for="edad">Edad</label><input id="edad" name="edad" inputmode="numeric" required aria-describedby="e-edad"><p class="error" id="e-edad"></p></div>
+      <div><label for="correo">Correo electrónico</label><input id="correo" name="correo" type="email" required aria-describedby="e-correo"><p class="error" id="e-correo"></p></div>
+      <div><label for="clave">Contraseña (mínimo 8 caracteres)</label><input id="clave" name="clave" type="password" required aria-describedby="e-clave"><p class="error" id="e-clave"></p></div>
+      <button class="boton" type="submit">Crear cuenta</button>
+      <p id="mensaje" role="status"></p>
+    </form>
+  </section>
+</main>
+<footer><p>© 2026 Cuentos con Patitas · Proyecto SENA ADSO</p></footer>
+
+<script src="../js/js.js"></script>
+</body>
+</html>
+

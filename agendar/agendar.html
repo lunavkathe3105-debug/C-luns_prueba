@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agendar visita - Cuentos con Patitas</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header>
+    <h1 class="marca">
+      <img class="logo-marca" src="../IMG/LOGOCUENTOSCONPATITAS.png" alt="Logo de Cuentos con Patitas">
+      <span>Cuentos con Patitas</span>
+    </h1>
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <img class="icono-huella" src="../IMG/huella-menu.svg" alt="">
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <ul>
+        <li><a href="../index/index.html">Inicio</a></li>
+        <li><a href="../index/index.html#adopcion">Adopción</a></li>
+        <li><a href="../index/index.html#donaciones">Donaciones</a></li>
+        <li><a href="../index/index.html#bienestar">Bienestar animal</a></li>
+        <li><a href="../index/index.html#eventos">Eventos</a></li>
+        <li><a href="../agendar/agendar.html">Agendar visita</a></li>
+        <li><a href="../login/login.html">Iniciar sesión</a></li>
+        <li><a href="../registrar/registrar.html">Registrarse</a></li>
+        <li><a href="../index/index.html#registro">Registro</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section>
+      <h2 class="centrado">Agendar visita de adopción</h2>
+      <p class="centrado">Elige el animal que te interesa y la fecha para conocernos.</p>
+
+      <form id="form-agendar" novalidate>
+        <div>
+          <label for="animal">Animal de interés</label>
+          <select id="animal" name="animal" required>
+            <option value="">Selecciona un animal</option>
+            <option value="Max">Max (Perro)</option>
+            <option value="Luna">Luna (Gato)</option>
+            <option value="Toby">Toby (Perro)</option>
+            <option value="Mia">Mia (Gato)</option>
+            <option value="Bigotes">Bigotes (Gato)</option>
+          </select>
+          <p class="error" id="e-animal"></p>
+        </div>
+
+        <div>
+          <label for="fecha">Fecha de la visita</label>
+          <input id="fecha" name="fecha" type="date" required>
+          <p class="error" id="e-fecha"></p>
+        </div>
+
+        <div>
+          <label for="hora">Hora preferida</label>
+          <select id="hora" name="hora" required>
+            <option value="">Selecciona una hora</option>
+            <option>09:00 a.m.</option>
+            <option>10:30 a.m.</option>
+            <option>02:00 p.m.</option>
+            <option>03:30 p.m.</option>
+            <option>05:00 p.m.</option>
+          </select>
+          <p class="error" id="e-hora"></p>
+        </div>
+
+        <div>
+          <label for="nombre">Tu nombre completo</label>
+          <input id="nombre" name="nombre" required>
+          <p class="error" id="e-nombre"></p>
+        </div>
+
+        <div>
+          <label for="telefono">Teléfono de contacto</label>
+          <input id="telefono" name="telefono" inputmode="tel" required>
+          <p class="error" id="e-telefono"></p>
+        </div>
+
+        <div>
+          <label for="comentario">Comentarios (opcional)</label>
+          <textarea id="comentario" name="comentario" rows="3"></textarea>
+        </div>
+
+        <button class="boton" type="submit">Agendar visita</button>
+        <p id="mensaje" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Cuentos con Patitas · Proyecto SENA ADSO</p>
+  </footer>
+
+  <script src="../js/js.js"></script>
+  <script>
+    const f = document.getElementById("form-agendar");
+
+    f.addEventListener("submit", e => {
+      e.preventDefault();
+      let ok = true;
+
+      const campos = {
+        animal: f.animal.value ? "" : "Selecciona un animal.",
+        fecha: f.fecha.value ? "" : "Elige una fecha.",
+        hora: f.hora.value ? "" : "Elige una hora.",
+        nombre: f.nombre.value.trim().length >= 3 ? "" : "Escribe tu nombre completo.",
+        telefono: /^\d{10}$/.test(f.telefono.value.replace(/\s/g, "")) ? "" : "Ingresa un teléfono de 10 dígitos."
+      };
+
+      for (const campo in campos) {
+        document.getElementById("e-" + campo).textContent = campos[campo];
+        if (campos[campo]) ok = false;
+      }
+
+      document.getElementById("mensaje").textContent = ok 
+        ? "¡Visita agendada con éxito! Te contactaremos pronto para confirmar." 
+        : "";
+      
+      if (ok) f.reset();
+    });
+  </script>
+</body>
+</html>

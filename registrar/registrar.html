@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrarse - Cuentos con Patitas</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header>
+    <h1 class="marca">
+      <img class="logo-marca" src="../IMG/LOGOCUENTOSCONPATITAS.png" alt="Logo de Cuentos con Patitas">
+      <span>Cuentos con Patitas</span>
+    </h1>
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <img class="icono-huella" src="../IMG/huella-menu.svg" alt="">
+    </button>
+    <nav id="menu-principal" aria-label="Principal">
+      <ul>
+        <li><a href="../index/index.html">Inicio</a></li>
+        <li><a href="../index/index.html#adopcion">Adopción</a></li>
+        <li><a href="../index/index.html#donaciones">Donaciones</a></li>
+        <li><a href="../index/index.html#bienestar">Bienestar animal</a></li>
+        <li><a href="../index/index.html#eventos">Eventos</a></li>
+        <li><a href="../agendar/agendar.html">Agendar visita</a></li>
+        <li><a href="../login/login.html">Iniciar sesión</a></li>
+        <li><a href="../registrar/registrar.html">Registrarse</a></li>
+        <li><a href="../index/index.html#registro">Registro</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section>
+      <h2 class="centrado">Crear cuenta</h2>
+      <form id="form-registro" novalidate>
+        <div>
+          <label for="cedula">Cédula</label>
+          <input id="cedula" name="cedula" inputmode="numeric" required>
+          <p class="error" id="e-cedula"></p>
+        </div>
+        <div>
+          <label for="nombres">Nombres</label>
+          <input id="nombres" name="nombres" required>
+          <p class="error" id="e-nombres"></p>
+        </div>
+        <div>
+          <label for="edad">Edad</label>
+          <input id="edad" name="edad" inputmode="numeric" required>
+          <p class="error" id="e-edad"></p>
+        </div>
+        <div>
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" name="correo" type="email" required>
+          <p class="error" id="e-correo"></p>
+        </div>
+        <div>
+          <label for="clave">Contraseña (mínimo 8 caracteres)</label>
+          <input id="clave" name="clave" type="password" required>
+          <p class="error" id="e-clave"></p>
+        </div>
+        <button class="boton" type="submit">Crear cuenta</button>
+        <p id="mensaje" role="status"></p>
+        <p class="centrado">¿Ya tienes cuenta? <a href="../login/login.html">Inicia sesión</a></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Cuentos con Patitas · Proyecto SENA ADSO</p>
+  </footer>
+
+  <script src="../js/js.js"></script>
+  <script>
+    const f = document.getElementById("form-registro");
+    const reglas = {
+      cedula: v => /^\d{6,10}$/.test(v) ? "" : "La cédula debe ser un número entero de 6 a 10 dígitos.",
+      nombres: v => v.trim().length >= 2 ? "" : "Ingresa tu nombre.",
+      edad: v => /^\d+$/.test(v) && +v >= 18 && +v <= 120 ? "" : "La edad debe ser un número entero mayor o igual a 18.",
+      correo: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "Ingresa un correo válido.",
+      clave: v => v.length >= 8 ? "" : "La contraseña debe tener al menos 8 caracteres."
+    };
+
+    f.addEventListener("submit", e => {
+      e.preventDefault();
+      let ok = true;
+      for (const campo in reglas) {
+        const msg = reglas[campo](f.elements[campo].value);
+        document.getElementById("e-" + campo).textContent = msg;
+        f.elements[campo].setAttribute("aria-invalid", msg ? "true" : "false");
+        if (msg) ok = false;
+      }
+      document.getElementById("mensaje").textContent = ok 
+        ? "¡Registro válido! (en la versión final se enviará al BackEnd)" 
+        : "";
+      if (ok) f.reset();
+    });
+  </script>
+</body>
+</html>
